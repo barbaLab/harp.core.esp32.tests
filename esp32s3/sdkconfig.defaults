@@ -1,0 +1,26 @@
+# Set the build target to ESP32.
+CONFIG_IDF_TARGET="esp32s3"
+
+# # Enable TinyUSB and CDC
+CONFIG_TINYUSB_ENABLED=y
+CONFIG_TINYUSB_CDC_ENABLED=y
+
+# Log levels for various components.
+# Log levels are: NONE=0, ERROR=1, WARN=2, INFO=3, DEBUG=4, VERBOSE=5.
+CONFIG_BOOTLOADER_LOG_LEVEL_INFO=y
+CONFIG_LOG_DEFAULT_LEVEL_INFO=y
+CONFIG_LOG_MAXIMUM_EQUALS_DEFAULT=y
+
+# Enable ISR dispatch method for esp_timer, used for sync out during generator or repeater operation.
+CONFIG_ESP_TIMER_SUPPORTS_ISR_DISPATCH_METHOD=y
+
+# FreeRTOS needs a faster loop to reduce the messaging response time to a minimum and stay consistent with sync timing
+CONFIG_FREERTOS_HZ=1000
+
+# Recommended for repeatable scope measurements on ESP-IDF 5.x.
+# These options keep the GPTimer ISR, its control functions, and GPIO level
+# updates callable from IRAM/cache-disabled contexts.
+CONFIG_GPTIMER_ISR_HANDLER_IN_IRAM=y
+CONFIG_GPTIMER_CTRL_FUNC_IN_IRAM=y
+CONFIG_GPTIMER_ISR_IRAM_SAFE=y
+CONFIG_GPIO_CTRL_FUNC_IN_IRAM=y
