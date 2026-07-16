@@ -1,3 +1,4 @@
 .vscode/
 build/
 .clangd/
+esp32/.clangd

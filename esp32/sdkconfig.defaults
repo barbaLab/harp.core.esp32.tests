@@ -1,0 +1,37 @@
+# Base settings from the supplied ESP32-CAM project.
+CONFIG_IDF_TARGET="esp32"
+
+CONFIG_HARP_TRANSPORT_UART=y
+CONFIG_HARP_UART_PORT=0
+CONFIG_HARP_UART_TX_PIN=1
+CONFIG_HARP_UART_RX_PIN=3
+CONFIG_HARP_UART_BAUD=921600
+
+CONFIG_ESP_CONSOLE_NONE=y
+CONFIG_BOOTLOADER_LOG_LEVEL_NONE=y
+
+CONFIG_LOG_DEFAULT_LEVEL_INFO=y
+CONFIG_LOG_MAXIMUM_EQUALS_DEFAULT=y
+
+# Scope-characterization settings.
+CONFIG_GPTIMER_ISR_HANDLER_IN_IRAM=y
+CONFIG_GPTIMER_CTRL_FUNC_IN_IRAM=y
+CONFIG_GPTIMER_ISR_CACHE_SAFE=y
+CONFIG_GPIO_CTRL_FUNC_IN_IRAM=y
+
+# Enable ISR dispatch method for esp_timer, used for sync out during generator or repeater operation.
+CONFIG_ESP_TIMER_SUPPORTS_ISR_DISPATCH_METHOD=y
+
+# FreeRTOS needs a faster loop to reduce the messaging response time to a minimum and stay consistent with sync timing
+CONFIG_FREERTOS_HZ=1000
+
+# Enable Bluetooth Classic and SPP for logging over Bluetooth.
+CONFIG_BT_ENABLED=y
+CONFIG_BT_BLUEDROID_ENABLED=y
+CONFIG_BT_CONTROLLER_ENABLED=y
+CONFIG_BT_CLASSIC_ENABLED=y
+CONFIG_BT_SPP_ENABLED=y
+CONFIG_BTDM_CTRL_MODE_BR_EDR_ONLY=y
+
+# Enable the single app partition table with a large app size.
+CONFIG_PARTITION_TABLE_SINGLE_APP_LARGE=y
