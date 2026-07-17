@@ -39,6 +39,22 @@
   "customizations": {
     "vscode": {
       "settings": {
+        "python-envs.globalSearchPaths": [
+                    "/opt/esp/python_env/"
+        ],
+        // Explicitly activate the selected interpreter in Python terminals.
+        "python.defaultInterpreterPath": "/opt/esp/python_env/harp-pytest/bin/python",
+        "python-envs.terminal.autoActivationType": "command",
+        "python.terminal.activateEnvInCurrentTerminal": true,
+
+        // Pytest configuration
+        "python.testing.pytestEnabled": true,
+        "python.testing.unittestEnabled": false,
+        "python.testing.pytestPath": "/opt/esp/python_env/harp-pytest/bin/pytest",
+        "python.testing.pytestArgs": [
+            "pytest"
+        ],
+        "python.testing.cwd": "${workspaceFolder}",
         "files.associations": {
           "sdkconfig": "properties",
           "sdkconfig.*": "properties"
